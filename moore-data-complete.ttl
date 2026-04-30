@@ -1,0 +1,85 @@
+@prefix moore: <http://www.example.org/moore/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+moore:entry_bonjour a moore:LexicalEntry ;
+    moore:mooreTerm "n kɩɩsã" ;
+    moore:frenchTranslation "bonjour" ;
+    moore:englishTranslation "hello" ;
+    moore:definition "Formule de salutation" ;
+    moore:category "Salutations" ;
+    moore:partOfSpeech "expression" .
+
+moore:entry_eau a moore:LexicalEntry ;
+    moore:mooreTerm "kõom" ;
+    moore:frenchTranslation "eau" ;
+    moore:englishTranslation "water" ;
+    moore:definition "Liquide transparent essentiel à la vie" ;
+    moore:category "Alimentation" ;
+    moore:partOfSpeech "nom" .
+
+moore:entry_maison a moore:LexicalEntry ;
+    moore:mooreTerm "zaka" ;
+    moore:frenchTranslation "maison" ;
+    moore:englishTranslation "house" ;
+    moore:definition "Construction servant d'habitation" ;
+    moore:category "Habitat" ;
+    moore:partOfSpeech "nom" .
+
+moore:entry_pere a moore:LexicalEntry ;
+    moore:mooreTerm "ba" ;
+    moore:frenchTranslation "père" ;
+    moore:englishTranslation "father" ;
+    moore:definition "Parent masculin" ;
+    moore:category "Famille" ;
+    moore:partOfSpeech "nom" .
+
+moore:entry_mere a moore:LexicalEntry ;
+    moore:mooreTerm "ma" ;
+    moore:frenchTranslation "mère" ;
+    moore:englishTranslation "mother" ;
+    moore:definition "Parente féminine" ;
+    moore:category "Famille" ;
+    moore:partOfSpeech "nom" .
+
+moore:entry_merci a moore:LexicalEntry ;
+    moore:mooreTerm "barka" ;
+    moore:frenchTranslation "merci" ;
+    moore:englishTranslation "thank you" ;
+    moore:definition "Expression de gratitude" ;
+    moore:category "Salutations" ;
+    moore:partOfSpeech "interjection" .
+
+moore:entry_manger a moore:LexicalEntry ;
+    moore:mooreTerm "dĩ" ;
+    moore:frenchTranslation "manger" ;
+    moore:englishTranslation "to eat" ;
+    moore:definition "Absorber de la nourriture" ;
+    moore:category "Actions" ;
+    moore:partOfSpeech "verbe" .
+
+moore:entry_boire a moore:LexicalEntry ;
+    moore:mooreTerm "nyu" ;
+    moore:frenchTranslation "boire" ;
+    moore:englishTranslation "to drink" ;
+    moore:definition "Absorber un liquide" ;
+    moore:category "Actions" ;
+    moore:partOfSpeech "verbe" .
+
+moore:entry_grand a moore:LexicalEntry ;
+    moore:mooreTerm "ned" ;
+    moore:frenchTranslation "grand" ;
+    moore:englishTranslation "big" ;
+    moore:definition "De grande taille" ;
+    moore:category "Qualités" ;
+    moore:partOfSpeech "adjectif" .
+
+moore:entry_petit a moore:LexicalEntry ;
+    moore:mooreTerm "biisi" ;
+    moore:frenchTranslation "petit" ;
+    moore:englishTranslation "small" ;
+    moore:definition "De petite taille" ;
+    moore:category "Qualités" ;
+    moore:partOfSpeech "adjectif" .

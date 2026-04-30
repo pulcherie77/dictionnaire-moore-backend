@@ -1,0 +1,34 @@
+# Fichier .dockerignore pour le Backend
+# Placer ce fichier à la racine du dossier backend/
+
+# Dépendances
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Fichiers de développement
+.env.local
+.env.development
+*.local
+
+# Fichiers de test
+test/
+tests/
+*.test.js
+*.spec.js
+coverage/
+
+# Fichiers de configuration locale
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Documentation
+README.md
+docs/
+
+# Git
+.git/
+.gitignore

@@ -1,0 +1,396 @@
+@prefix : <http://www.example.org/moore/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://www.example.org/moore/ontology> rdf:type owl:Ontology ;
+    dc:title "Ontologie du Dictionnaire Mooré-Français-Anglais" ;
+    dc:description "Ontologie pour représenter le vocabulaire mooré avec traductions et relations sémantiques" ;
+    dc:creator "Votre Nom" ;
+    dc:date "2026-02-12" ;
+    owl:imports <http://www.w3.org/2004/02/skos/core> .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  LexicalEntry (Entrée lexicale)
+:LexicalEntry rdf:type owl:Class ;
+    rdfs:label "Entrée lexicale"@fr ,
+               "Lexical Entry"@en ;
+    rdfs:comment "Représente un mot ou une expression du dictionnaire avec ses traductions"@fr .
+
+###  Concept
+:Concept rdf:type owl:Class ;
+    rdfs:label "Concept"@fr ,
+               "Concept"@en ;
+    rdfs:comment "Notion ou idée abstraite représentée par un ou plusieurs termes"@fr .
+
+###  SemanticDomain (Domaine sémantique)
+:SemanticDomain rdf:type owl:Class ;
+    rdfs:label "Domaine sémantique"@fr ,
+               "Semantic Domain"@en ;
+    rdfs:comment "Catégorie thématique comme alimentation, famille, nature, etc."@fr .
+
+###  PartOfSpeech (Partie du discours)
+:PartOfSpeech rdf:type owl:Class ;
+    rdfs:label "Partie du discours"@fr ,
+               "Part of Speech"@en ;
+    rdfs:comment "Catégorie grammaticale : nom, verbe, adjectif, etc."@fr .
+
+###  Example (Exemple)
+:Example rdf:type owl:Class ;
+    rdfs:label "Exemple"@fr ,
+               "Example"@en ;
+    rdfs:comment "Phrase ou expression illustrant l'utilisation d'un terme"@fr .
+
+###  Pronunciation (Prononciation)
+:Pronunciation rdf:type owl:Class ;
+    rdfs:label "Prononciation"@fr ,
+               "Pronunciation"@en ;
+    rdfs:comment "Représentation phonétique d'un terme"@fr .
+
+#################################################################
+#    Object Properties (Relations entre objets)
+#################################################################
+
+###  hasSynonym (a pour synonyme)
+:hasSynonym rdf:type owl:ObjectProperty ,
+                     owl:SymmetricProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :LexicalEntry ;
+    rdfs:label "a pour synonyme"@fr ,
+               "has synonym"@en ;
+    rdfs:comment "Relation entre deux termes de sens identique ou très proche"@fr .
+
+###  hasAntonym (a pour antonyme)
+:hasAntonym rdf:type owl:ObjectProperty ,
+                     owl:SymmetricProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :LexicalEntry ;
+    rdfs:label "a pour antonyme"@fr ,
+               "has antonym"@en ;
+    rdfs:comment "Relation entre deux termes de sens opposé"@fr .
+
+###  relatedTo (est lié à)
+:relatedTo rdf:type owl:ObjectProperty ,
+                    owl:SymmetricProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :LexicalEntry ;
+    rdfs:label "est lié à"@fr ,
+               "related to"@en ;
+    rdfs:comment "Relation générale entre deux entrées lexicales"@fr .
+
+###  belongsToSemanticDomain (appartient au domaine)
+:belongsToSemanticDomain rdf:type owl:ObjectProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :SemanticDomain ;
+    rdfs:label "appartient au domaine"@fr ,
+               "belongs to semantic domain"@en ;
+    rdfs:comment "Lie une entrée à son domaine sémantique"@fr .
+
+###  hasPartOfSpeech (est un)
+:hasPartOfSpeech rdf:type owl:ObjectProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :PartOfSpeech ;
+    rdfs:label "est un"@fr ,
+               "has part of speech"@en ;
+    rdfs:comment "Catégorie grammaticale du terme"@fr .
+
+###  hasExample (a pour exemple)
+:hasExample rdf:type owl:ObjectProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :Example ;
+    rdfs:label "a pour exemple"@fr ,
+               "has example"@en ;
+    rdfs:comment "Lie une entrée à un exemple d'utilisation"@fr .
+
+###  hasPronunciation (a pour prononciation)
+:hasPronunciation rdf:type owl:ObjectProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range :Pronunciation ;
+    rdfs:label "a pour prononciation"@fr ,
+               "has pronunciation"@en ;
+    rdfs:comment "Lie une entrée à sa prononciation"@fr .
+
+#################################################################
+#    Data Properties (Propriétés littérales)
+#################################################################
+
+###  mooreTerm (terme en mooré)
+:mooreTerm rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range xsd:string ;
+    rdfs:label "terme en mooré"@fr ,
+               "Moore term"@en ;
+    rdfs:comment "Le mot ou l'expression en langue mooré"@fr .
+
+###  frenchTranslation (traduction française)
+:frenchTranslation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range xsd:string ;
+    rdfs:label "traduction française"@fr ,
+               "French translation"@en ;
+    rdfs:comment "Traduction du terme en français"@fr .
+
+###  englishTranslation (traduction anglaise)
+:englishTranslation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range xsd:string ;
+    rdfs:label "traduction anglaise"@fr ,
+               "English translation"@en ;
+    rdfs:comment "Traduction du terme en anglais"@fr .
+
+###  definition (définition)
+:definition rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range xsd:string ;
+    rdfs:label "définition"@fr ,
+               "definition"@en ;
+    rdfs:comment "Définition ou explication du terme"@fr .
+
+###  notes (notes)
+:notes rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LexicalEntry ;
+    rdfs:range xsd:string ;
+    rdfs:label "notes"@fr ,
+               "notes"@en ;
+    rdfs:comment "Remarques ou informations complémentaires"@fr .
+
+###  exampleText (texte de l'exemple)
+:exampleText rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Example ;
+    rdfs:range xsd:string ;
+    rdfs:label "texte de l'exemple"@fr ,
+               "example text"@en ;
+    rdfs:comment "Phrase ou expression exemple en mooré"@fr .
+
+###  exampleTranslation (traduction de l'exemple)
+:exampleTranslation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Example ;
+    rdfs:range xsd:string ;
+    rdfs:label "traduction de l'exemple"@fr ,
+               "example translation"@en ;
+    rdfs:comment "Traduction de l'exemple en français"@fr .
+
+###  phoneticTranscription (transcription phonétique)
+:phoneticTranscription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Pronunciation ;
+    rdfs:range xsd:string ;
+    rdfs:label "transcription phonétique"@fr ,
+               "phonetic transcription"@en ;
+    rdfs:comment "Représentation phonétique du terme"@fr .
+
+###  audioURL (URL audio)
+:audioURL rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Pronunciation ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "URL audio"@fr ,
+               "audio URL"@en ;
+    rdfs:comment "Lien vers un fichier audio de prononciation"@fr .
+
+###  domainName (nom du domaine)
+:domainName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :SemanticDomain ;
+    rdfs:range xsd:string ;
+    rdfs:label "nom du domaine"@fr ,
+               "domain name"@en ;
+    rdfs:comment "Nom de la catégorie sémantique"@fr .
+
+###  posLabel (étiquette grammaticale)
+:posLabel rdf:type owl:DatatypeProperty ;
+    rdfs:domain :PartOfSpeech ;
+    rdfs:range xsd:string ;
+    rdfs:label "étiquette grammaticale"@fr ,
+               "POS label"@en ;
+    rdfs:comment "Nom de la catégorie grammaticale"@fr .
+
+#################################################################
+#    Individuals - Domaines sémantiques
+#################################################################
+
+:salutations rdf:type owl:NamedIndividual ,
+                      :SemanticDomain ;
+    :domainName "Salutations" .
+
+:alimentation rdf:type owl:NamedIndividual ,
+                       :SemanticDomain ;
+    :domainName "Alimentation" .
+
+:famille rdf:type owl:NamedIndividual ,
+                  :SemanticDomain ;
+    :domainName "Famille" .
+
+:nature rdf:type owl:NamedIndividual ,
+                 :SemanticDomain ;
+    :domainName "Nature" .
+
+:corps_humain rdf:type owl:NamedIndividual ,
+                       :SemanticDomain ;
+    :domainName "Corps humain" .
+
+:habitat rdf:type owl:NamedIndividual ,
+                  :SemanticDomain ;
+    :domainName "Habitat" .
+
+:vetements rdf:type owl:NamedIndividual ,
+                    :SemanticDomain ;
+    :domainName "Vêtements" .
+
+:animaux rdf:type owl:NamedIndividual ,
+                  :SemanticDomain ;
+    :domainName "Animaux" .
+
+:plantes rdf:type owl:NamedIndividual ,
+                  :SemanticDomain ;
+    :domainName "Plantes" .
+
+:sante rdf:type owl:NamedIndividual ,
+                :SemanticDomain ;
+    :domainName "Santé" .
+
+:education rdf:type owl:NamedIndividual ,
+                    :SemanticDomain ;
+    :domainName "Éducation" .
+
+:commerce rdf:type owl:NamedIndividual ,
+                   :SemanticDomain ;
+    :domainName "Commerce" .
+
+:societe rdf:type owl:NamedIndividual ,
+                  :SemanticDomain ;
+    :domainName "Société" .
+
+:religion rdf:type owl:NamedIndividual ,
+                   :SemanticDomain ;
+    :domainName "Religion" .
+
+:temps rdf:type owl:NamedIndividual ,
+                :SemanticDomain ;
+    :domainName "Temps" .
+
+#################################################################
+#    Individuals - Parties du discours
+#################################################################
+
+:nom rdf:type owl:NamedIndividual ,
+              :PartOfSpeech ;
+    :posLabel "Nom" .
+
+:verbe rdf:type owl:NamedIndividual ,
+                :PartOfSpeech ;
+    :posLabel "Verbe" .
+
+:adjectif rdf:type owl:NamedIndividual ,
+                   :PartOfSpeech ;
+    :posLabel "Adjectif" .
+
+:adverbe rdf:type owl:NamedIndividual ,
+                  :PartOfSpeech ;
+    :posLabel "Adverbe" .
+
+:pronom rdf:type owl:NamedIndividual ,
+                 :PartOfSpeech ;
+    :posLabel "Pronom" .
+
+:preposition rdf:type owl:NamedIndividual ,
+                      :PartOfSpeech ;
+    :posLabel "Préposition" .
+
+:conjonction rdf:type owl:NamedIndividual ,
+                      :PartOfSpeech ;
+    :posLabel "Conjonction" .
+
+:interjection rdf:type owl:NamedIndividual ,
+                       :PartOfSpeech ;
+    :posLabel "Interjection" .
+
+:expression rdf:type owl:NamedIndividual ,
+                     :PartOfSpeech ;
+    :posLabel "Expression" .
+
+#################################################################
+#    Individuals - Exemples d'entrées lexicales
+#################################################################
+
+###  Exemple 1 : "bonjour" / "n kɩɩsã"
+:entry_bonjour rdf:type owl:NamedIndividual ,
+                        :LexicalEntry ;
+    :mooreTerm "n kɩɩsã" ;
+    :frenchTranslation "bonjour" ;
+    :englishTranslation "hello" ;
+    :definition "Salutation du matin" ;
+    :belongsToSemanticDomain :salutations ;
+    :hasPartOfSpeech :expression ;
+    :hasExample :example_bonjour_1 ;
+    :hasPronunciation :pron_bonjour .
+
+:example_bonjour_1 rdf:type owl:NamedIndividual ,
+                            :Example ;
+    :exampleText "N kɩɩsã! Fo yĩŋa?" ;
+    :exampleTranslation "Bonjour! Comment vas-tu?" .
+
+:pron_bonjour rdf:type owl:NamedIndividual ,
+                       :Pronunciation ;
+    :phoneticTranscription "n kiisa" .
+
+###  Exemple 2 : "merci" / "barka"
+:entry_merci rdf:type owl:NamedIndividual ,
+                      :LexicalEntry ;
+    :mooreTerm "barka" ;
+    :frenchTranslation "merci" ;
+    :englishTranslation "thank you" ;
+    :definition "Expression de gratitude" ;
+    :belongsToSemanticDomain :salutations ;
+    :hasPartOfSpeech :expression ;
+    :hasExample :example_merci_1 .
+
+:example_merci_1 rdf:type owl:NamedIndividual ,
+                          :Example ;
+    :exampleText "Barka zãmse!" ;
+    :exampleTranslation "Merci beaucoup!" .
+
+###  Exemple 3 : "manger" / "di"
+:entry_manger rdf:type owl:NamedIndividual ,
+                       :LexicalEntry ;
+    :mooreTerm "di" ;
+    :frenchTranslation "manger" ;
+    :englishTranslation "to eat" ;
+    :definition "Consommer de la nourriture" ;
+    :belongsToSemanticDomain :alimentation ;
+    :hasPartOfSpeech :verbe ;
+    :hasExample :example_manger_1 .
+
+:example_manger_1 rdf:type owl:NamedIndividual ,
+                           :Example ;
+    :exampleText "M bõe di tõogo" ;
+    :exampleTranslation "Je veux manger du pain" .
+
+###  Exemple 4 : "eau" / "kõom"
+:entry_eau rdf:type owl:NamedIndividual ,
+                    :LexicalEntry ;
+    :mooreTerm "kõom" ;
+    :frenchTranslation "eau" ;
+    :englishTranslation "water" ;
+    :definition "Liquide transparent et incolore" ;
+    :belongsToSemanticDomain :alimentation ;
+    :hasPartOfSpeech :nom .
+
+###  Exemple 5 : "père" / "ba"
+:entry_pere rdf:type owl:NamedIndividual ,
+                     :LexicalEntry ;
+    :mooreTerm "ba" ;
+    :frenchTranslation "père" ;
+    :englishTranslation "father" ;
+    :definition "Parent de sexe masculin" ;
+    :belongsToSemanticDomain :famille ;
+    :hasPartOfSpeech :nom .
+
+###  Generated by Protégé (http://protege.stanford.edu)
+###  Template pour le Dictionnaire Ontologique Mooré
+###  Auteur: [Votre Nom]
+###  Date: 2026-02-12

@@ -1,0 +1,40 @@
+# Dockerfile pour Apache Jena Fuseki
+# Placer ce fichier dans un dossier fuseki/
+
+FROM openjdk:11-jre-slim
+
+# Installer wget pour télécharger Fuseki
+RUN apt-get update && \
+    apt-get install -y wget && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Télécharger et installer Fuseki
+WORKDIR /opt
+RUN wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-4.7.0.tar.gz && \
+    tar -xzf apache-jena-fuseki-4.7.0.tar.gz && \
+    mv apache-jena-fuseki-4.7.0 fuseki && \
+    rm apache-jena-fuseki-4.7.0.tar.gz
+
+WORKDIR /opt/fuseki
+
+# Créer les dossiers nécessaires
+RUN mkdir -p databases/moore run
+
+# Copier les données RDF (si disponibles)
+# ⚠️ Décommenter cette ligne si tu as un fichier moore-data.ttl
+# COPY moore-data.ttl /opt/fuseki/databases/
+
+# Exposer le port Fuseki
+EXPOSE 3030
+
+# Variables d'environnement
+ENV FUSEKI_HOME=/opt/fuseki
+ENV FUSEKI_BASE=/opt/fuseki/run
+
+# Script de démarrage
+CMD ["./fuseki-server", \
+     "--update", \
+     "--loc=databases/moore", \
+     "/moore", \
+     "--port=3030"]
